@@ -1,0 +1,129 @@
+/* =====================================
+   CLIMA ARCH
+   Project Comparison styles
+   Version 1.0
+===================================== */
+
+.cmp-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #ffffff;
+}
+
+.cmp-section .solar-panel {
+  background: #f6f7f5;
+}
+
+.cmp-section .orient-block {
+  background: #fff;
+}
+
+.cmp-name-field {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.cmp-name-field:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.cmp-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cmp-save-row .calculate-button {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+#cmp-concepts {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cmp-concept .mat-body {
+  padding-top: 12px;
+}
+
+.cmp-concept .mat-body .choice-button {
+  margin-top: 12px;
+}
+
+.cmp-verdict-box {
+  margin-top: 14px;
+}
+
+.cmp-score {
+  margin-top: 10px;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cmp-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-label {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cmp-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cmp-details {
+  margin-top: 14px;
+}
+
+.cmp-details .mat-body {
+  padding-top: 0;
+}
+
+.cmp-cell {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  background: #fafaf9;
+}
+
+.cmp-cell span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.cmp-cell strong {
+  display: block;
+  color: var(--ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cmp-cell.win {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.cmp-cell.win strong::after {
+  content: " ✓";
+  color: var(--green);
+}

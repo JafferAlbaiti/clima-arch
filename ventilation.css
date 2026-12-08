@@ -1,0 +1,113 @@
+/* =====================================
+   CLIMA ARCH
+   Ventilation Planner styles
+   Version 1.0
+===================================== */
+
+.vent-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #ffffff;
+}
+
+.vent-section .solar-panel {
+  background: #f6f7f5;
+}
+
+.vent-section .orient-block {
+  background: #fff;
+}
+
+.vent-verdict {
+  margin-top: 16px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-left: 4px solid var(--green);
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.vent-verdict.warn {
+  border-left-color: #c4693f;
+  background: #f8ece6;
+  color: #7a3a1f;
+}
+
+#vent-diagram {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 14px auto 4px;
+  background: #fafaf9;
+  border: 1px solid var(--line);
+}
+
+.plan-room {
+  fill: #fff;
+  stroke: #414743;
+  stroke-width: 3;
+}
+
+.plan-zone {
+  fill: rgba(63, 127, 154, 0.12);
+}
+
+.plan-opening.inlet { fill: #3f7f9a; }
+.plan-opening.outlet { fill: #5b9a80; }
+
+.plan-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.flow-line {
+  stroke: #3f7f9a;
+  stroke-width: 2.4;
+  stroke-dasharray: 8 6;
+  animation: vent-flow 1.2s linear infinite;
+}
+
+.flow-line.warm {
+  stroke: #c4693f;
+}
+
+.flow-line.short {
+  opacity: 0.8;
+}
+
+@keyframes vent-flow {
+  to { stroke-dashoffset: -28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { animation: none; }
+}
+
+.diagram-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.diagram-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.diagram-key .k-in::before { background: #3f7f9a; }
+.diagram-key .k-out::before { background: #5b9a80; }
+
+#vent-wind-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text);
+}

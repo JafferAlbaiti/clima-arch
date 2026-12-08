@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>CLIMA ARCH | Designing a Greener Tomorrow</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="climate.css">
+<link rel="stylesheet" href="orientation.css">
+  <link rel="stylesheet" href="ventilation.css">
+  <link rel="stylesheet" href="daylight.css">
+  <link rel="stylesheet" href="materials.css">
+  <link rel="stylesheet" href="compare.css">
+    <link rel="stylesheet" href="report.css">
+<style id="page-modules-css">
+/* ===== library.css ===== */
+/* CLIMA ARCH - Climate Design Library styles */
+
+.lib-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #ffffff;
+}
+
+.lib-section .solar-panel { background: #f6f7f5; }
+
+#lib-summary {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#lib-places {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#lib-list {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.lib-card {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.lib-card summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lib-card summary::-webkit-details-marker { display: none; }
+
+.lib-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+.lib-count { font-size: 11px; color: var(--muted); }
+
+.lib-body {
+  padding: 4px 16px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.lib-sub {
+  margin-top: 14px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lib-sub.lib-avoid { color: #a4482a; }
+
+.lib-body ul {
+  margin: 6px 0 0 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.lib-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--green);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+/* ===== journal.css ===== */
+/* CLIMA ARCH - Development Journal styles */
+
+.journal-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #f6f7f5;
+}
+
+#journal-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.jr-stat {
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.jr-stat strong { display: block; font-size: 24px; color: var(--green); }
+.jr-stat span { font-size: 11px; color: var(--muted); }
+
+#journal-list {
+  display: grid;
+  gap: 10px;
+  border-left: 2px solid var(--line);
+  padding-left: 12px;
+}
+
+.jr-card { border: 1px solid var(--line); background: #fff; }
+
+.jr-card summary {
+  display: block;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jr-card summary::-webkit-details-marker { display: none; }
+
+.jr-when {
+  display: inline-block;
+  padding: 3px 9px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.jr-title { display: block; margin-top: 10px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.jr-summary { display: block; margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+.jr-body { padding: 4px 16px 18px; border-top: 1px solid var(--line); }
+
+.jr-sub {
+  margin-top: 14px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.jr-sub.jr-warn { color: #a4482a; }
+
+.jr-body ul { margin: 6px 0 0 18px; font-size: 13px; line-height: 1.7; color: var(--text); }
+
+.jr-problem { margin-top: 8px; padding: 10px 12px; background: #faf6f3; border-left: 3px solid #c4693f; }
+.jr-problem-text { font-size: 13px; color: var(--text); }
+.jr-fix { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.jr-decision { margin-top: 6px; font-size: 13px; color: var(--text); }
+
+@media (min-width: 700px) {
+  #journal-stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ===== case-study.css ===== */
+/* CLIMA ARCH - Case Study styles */
+
+.case-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #ffffff;
+}
+
+#case-body {
+  padding: 20px 16px;
+  background: #f6f7f5;
+  border: 1px solid var(--line);
+}
+
+.cs-flag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #f4efe3;
+  color: #8a6d2f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cs-title { margin-top: 12px; font-size: 24px; color: var(--ink); line-height: 1.25; }
+.cs-tagline { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.cs-block { margin-top: 18px; }
+
+.cs-sub {
+  margin-top: 14px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.cs-block .cs-sub { margin-top: 0; }
+
+.cs-text { margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--text); }
+
+.cs-steps-label { margin-top: 22px; }
+
+.cs-steps { margin-top: 10px; display: grid; gap: 10px; }
+
+.cs-card { border: 1px solid var(--line); background: #fff; }
+
+.cs-card summary {
+  display: block;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-card summary::-webkit-details-marker { display: none; }
+
+.cs-step-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+.cs-card-body { padding: 4px 16px 18px; border-top: 1px solid var(--line); }
+
+.cs-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--green);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.cs-block ul { margin: 8px 0 0 18px; font-size: 13px; line-height: 1.7; color: var(--text); }
+
+/* ===== site.css ===== */
+/* CLIMA ARCH - About, Services, Projects, Contact */
+
+.about-more, .services-section, .projects-section, .contact-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+}
+
+.about-more { background: #fff; }
+.services-section { background: #f6f7f5; }
+.projects-section { background: #fff; }
+.contact-section { background: #f6f7f5; }
+
+#about-more h3 { font-size: 22px; color: var(--ink); line-height: 1.3; }
+
+.site-text { margin-top: 10px; font-size: 14px; line-height: 1.7; color: var(--text); }
+
+.site-mission {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.site-values { margin-top: 16px; display: grid; gap: 10px; }
+
+.site-value { padding: 14px; background: #f6f7f5; border: 1px solid var(--line); }
+.site-value strong { display: block; font-size: 14px; color: var(--ink); }
+.site-value span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+#services-list, #projects-list { display: grid; gap: 10px; }
+
+.site-card { border: 1px solid var(--line); background: #fff; }
+
+.site-card summary {
+  display: block;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-card summary::-webkit-details-marker { display: none; }
+
+.site-card-name { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.site-card-sub { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.site-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  background: #f4efe3;
+  color: #8a6d2f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.site-card-body { padding: 4px 16px 18px; border-top: 1px solid var(--line); }
+.site-card-body ul { margin: 12px 0 0 18px; font-size: 13px; line-height: 1.7; color: var(--text); }
+
+.site-link { display: inline-block; margin-top: 14px; color: var(--green); font-size: 12px; text-decoration: underline; }
+
+#contact-form { padding: 20px 16px; background: #fff; border: 1px solid var(--line); }
+
+.site-label { margin-top: 16px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 6px; }
+
+.site-field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fafaf8;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-field:focus { outline: none; border-color: var(--green); }
+
+.site-actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.site-button {
+  padding: 12px 18px;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-button-light { background: #fff; color: var(--green); }
+
+.site-note { margin-top: 12px; padding: 10px 12px; background: #f4efe3; color: #8a6d2f; font-size: 12px; line-height: 1.6; }
+.site-status { margin-top: 12px; font-size: 12px; color: var(--green); min-height: 16px; }
+
+#footer-contact { display: block; margin-top: 6px; font-size: 12px; opacity: 0.85; }
+
+.footer-version { display: block; margin-top: 6px; font-size: 11px; opacity: 0.7; letter-spacing: 0.04em; }
+</style>
+<style id="accordion-css">
+/* CLIMA ARCH - tool cards that open and close */
+
+/* an open card takes the full row */
+.tool-card.tool-open {
+  grid-column: 1 / -1;
+  border-color: var(--green);
+  transform: none;
+}
+
+.tool-card.tool-open:hover { transform: none; }
+
+.tool-card > a[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tool-panel {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.tool-panel[hidden] { display: none; }
+
+/* the tool sections lose their own page padding inside a card */
+.tool-panel .in-card {
+  padding: 18px 0 0 !important;
+  background: transparent !important;
+}
+
+.tool-panel .in-card > .section-heading { display: none; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="brand">
+    <span class="brand-symbol">
+      <svg viewBox="0 0 60 54" aria-hidden="true">
+        <path d="M4 48V31L15 22V48Z"/>
+        <path d="M20 48V18L31 8V48Z"/>
+        <path d="M36 48V5L48 16V48"/>
+        <path d="M48 16L56 24V48"/>
+      </svg>
+    </span>
+    <span class="brand-name">CLIMA <strong>ARCH</strong></span>
+  </a>
+
+  <nav class="navigation">
+    <a class="active" href="#">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#insights">Insights</a>
+    <a href="#case-study">Case Study</a>
+    <a href="#journal">Journal</a>
+    <a href="#contact-us">Contact</a>
+  </nav>
+
+  <a href="#tools" class="nav-button">Explore Projects <span>→</span></a>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow">SUSTAINABLE · INNOVATIVE · AFRICAN</p>
+
+      <h1>
+        Designing a<br>
+        <span>Greener</span> Tomorrow
+      </h1>
+
+      <p class="hero-description">
+        Climate-responsive architecture for<br class="desktop-break">
+        a resilient and sustainable East Africa.
+      </p>
+
+      <a href="#tools" class="primary-button">
+        Discover Our Work <span>→</span>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- PRINCIPLES STRIP -->
+  <section class="principles-strip">
+
+    <article class="principle-item">
+      <div class="principle-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 41C8 32 8 16 30 7c4-2 8-2 12-2-1 20-6 31-18 36Z"/>
+          <path d="M13 34 34 12M21 26l-1-9M27 20l8 1"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Eco-Friendly Design</h3>
+        <p>Building in harmony<br>with nature.</p>
+      </div>
+    </article>
+
+    <article class="principle-item">
+      <div class="principle-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="9"/>
+          <path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Climate Smart</h3>
+        <p>Adapting to our<br>changing climate.</p>
+      </div>
+    </article>
+
+    <article class="principle-item">
+      <div class="principle-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="18" width="12" height="25"/>
+          <rect x="19" y="7" width="13" height="36"/>
+          <rect x="34" y="23" width="9" height="20"/>
+          <path d="M9 23h4M9 29h4M23 13h5M23 20h5M23 27h5M23 34h5M37 28h3M37 34h3"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Modern Solutions</h3>
+        <p>Innovative spaces<br>for better living.</p>
+      </div>
+    </article>
+
+    <article class="principle-item">
+      <div class="principle-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="18" cy="15" r="7"/>
+          <circle cx="34" cy="17" r="6"/>
+          <path d="M4 41c0-10 6-16 14-16s14 6 14 16M27 29c9-3 17 3 17 12"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Community Focus</h3>
+        <p>Designing for people,<br>building stronger communities.</p>
+      </div>
+    </article>
+
+  </section>
+
+
+  <!-- ABOUT / FOCUS -->
+  <section class="focus-section" id="about">
+
+    <div class="focus-image">
+      <img
+        src="https://images.unsplash.com/photo-1611348586804-61bf6c080437?w=1200&q=85"
+        alt="East African city skyline"
+      >
+    </div>
+
+    <div class="focus-content">
+      <p class="eyebrow">OUR FOCUS</p>
+      <h2>
+        Architecture for<br>
+        a <span>Sustainable</span> East Africa
+      </h2>
+      <p>
+        At CLIMA ARCH, we design spaces that respond to
+        climate, support communities, and stand the test
+        of time.
+      </p>
+      <a href="#tools" class="outline-button">Learn More <span>→</span></a>
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT (more) -->
+  <section class="about-more" id="about-us">
+    <div id="about-more"></div>
+  </section>
+
+
+  <!-- WORKSPACE -->
+  <section class="tools-section" id="tools">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">THE CLIMA ARCH WORKSPACE</p>
+        <h2>Explore our tools</h2>
+        <p>Environmental intelligence for better architectural decisions.</p>
+      </div>
+      <span class="section-number">01 — 09</span>
+    </div>
+
+    <div class="tool-grid">
+
+      <article class="tool-card">
+        <span class="tool-number">01</span>
+        <span class="tool-icon">☀</span>
+        <p class="tool-category">ENVIRONMENTAL ANALYSIS</p>
+        <h3>Solar Analysis</h3>
+        <p>Explore sun position, direction and movement for a selected location.</p>
+        <a href="#solar">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">02</span>
+        <span class="tool-icon">≈</span>
+        <p class="tool-category">CLIMATE INTELLIGENCE</p>
+        <h3>Climate Study</h3>
+        <p>Understand local climate conditions and their influence on design.</p>
+        <a href="#climate">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">03</span>
+        <span class="tool-icon">⌂</span>
+        <p class="tool-category">ARCHITECTURAL DESIGN</p>
+        <h3>Orientation &amp; Shading</h3>
+        <p>Choose the best building orientation and size overhangs for your site.</p>
+        <a href="#orientation">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">04</span>
+        <span class="tool-icon">≋</span>
+        <p class="tool-category">ARCHITECTURAL DESIGN</p>
+        <h3>Natural Ventilation</h3>
+        <p>Plan cross-ventilation, opening sizes and airflow for your climate.</p>
+        <a href="#ventilation">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">05</span>
+        <span class="tool-icon">☼</span>
+        <p class="tool-category">ARCHITECTURAL DESIGN</p>
+        <h3>Daylight Analysis</h3>
+        <p>Check how well daylight reaches a room and how to improve it.</p>
+        <a href="#daylight">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">06</span>
+        <span class="tool-icon">◇</span>
+        <p class="tool-category">SUSTAINABLE MATERIALS</p>
+        <h3>Materials Library</h3>
+        <p>Compare wall materials for heat, weight and climate suitability.</p>
+        <a href="#materials">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">07</span>
+        <span class="tool-icon">▤</span>
+        <p class="tool-category">REPORTS</p>
+        <h3>Project Report</h3>
+        <p>Bring every result together in one report you can save or print as a PDF.</p>
+        <a href="#report">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">08</span>
+        <span class="tool-icon">⇄</span>
+        <p class="tool-category">DESIGN</p>
+        <h3>Project Comparison</h3>
+        <p>Save two design ideas and compare them on the same criteria.</p>
+        <a href="#compare">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+      <article class="tool-card">
+        <span class="tool-number">09</span>
+        <span class="tool-icon">❖</span>
+        <p class="tool-category">DESIGN KNOWLEDGE</p>
+        <h3>Climate Design Library</h3>
+        <p>Read what to do and what to avoid for your climate, topic by topic.</p>
+        <a href="#library">Explore tool ↗</a>
+        <span class="tool-status available">AVAILABLE</span>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- SOLAR ANALYSIS -->
+  <section class="solar-section" id="solar">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE · MODULE 01</p>
+        <h2>Solar Analysis</h2>
+        <p>Study the sun's position and movement at your chosen location.</p>
+      </div>
+      <span class="section-number">CLIMA / 001</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="solar-intro">
+        <div>
+          <p class="small-label">SOLAR POSITION STUDY</p>
+          <h3>Set your study conditions</h3>
+          <p>Choose a location, date and local time. Results update as you change them.</p>
+        </div>
+      </div>
+
+      <div class="picker-grid">
+
+        <!-- GLASS CALENDAR -->
+        <div class="picker-card glass-card calendar-card">
+
+          <div class="picker-topline">
+            <span>DATE SELECTION</span>
+            <span class="picker-dot"></span>
+          </div>
+
+          <!-- Collapsed view: shown first -->
+          <div class="picker-summary" id="date-summary">
+            <div class="picker-readout">
+              <span id="summary-date">30 Nov</span>
+              <strong id="summary-weekday">Mon</strong>
+            </div>
+            <button type="button" class="select-button" id="open-date" aria-expanded="false" aria-controls="date-body">
+              Select date <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- Full calendar: opens after tapping "Select date" -->
+          <div class="picker-body" id="date-body" hidden>
+
+          <div class="picker-controls">
+            <div class="segmented" role="group" aria-label="Calendar view">
+              <button type="button" id="view-month" aria-pressed="true">Month</button>
+              <button type="button" id="view-week" aria-pressed="false">Week</button>
+            </div>
+
+            <div class="round-buttons">
+              <button type="button" class="round-button" id="prev-month" aria-label="Previous">‹</button>
+              <button type="button" class="round-button" id="next-month" aria-label="Next">›</button>
+            </div>
+          </div>
+
+          <div class="picker-readout">
+            <span id="selected-month-name">November</span>
+            <strong id="selected-day-number">30</strong>
+          </div>
+
+          <p class="picker-caption" id="calendar-month">November 2026</p>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>S</span><span>M</span><span>T</span>
+            <span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+
+          <div class="calendar-days" id="calendar-days"></div>
+
+          <p class="picker-caption">KEY SOLAR DATES</p>
+          <div class="chip-row" id="key-dates"></div>
+
+          <div class="picker-bottom">
+            <span id="selected-date-label">Selected date</span>
+            <button type="button" class="pill-button" id="today-button">Today ↗</button>
+          </div>
+
+          <button type="button" class="select-button" id="done-date">Done <span aria-hidden="true">✓</span></button>
+
+          </div>
+
+          <input type="date" id="study-date" class="visually-hidden" tabindex="-1" aria-hidden="true">
+        </div>
+
+
+        <!-- GLASS CLOCK -->
+        <div class="picker-card glass-card clock-card">
+
+          <div class="picker-topline">
+            <span>TIME SELECTION</span>
+            <span class="picker-dot"></span>
+          </div>
+
+          <!-- Collapsed view: shown first -->
+          <div class="picker-summary" id="time-summary">
+            <div class="picker-readout">
+              <span id="summary-time">09:00</span>
+              <strong id="summary-period">AM</strong>
+            </div>
+            <button type="button" class="select-button" id="open-time" aria-expanded="false" aria-controls="time-body">
+              Select time <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- Full clock: opens after tapping "Select time" -->
+          <div class="picker-body" id="time-body" hidden>
+
+          <div class="picker-controls">
+            <div class="segmented" role="group" aria-label="AM or PM">
+              <button type="button" id="am-button" aria-pressed="true">AM</button>
+              <button type="button" id="pm-button" aria-pressed="false">PM</button>
+            </div>
+
+            <button type="button" class="pill-button" id="now-button">Now ↗</button>
+          </div>
+
+          <div class="picker-readout clock-readout">
+            <span>
+              <span id="display-hour">09</span><span class="clock-colon">:</span><span id="display-minute">00</span>
+            </span>
+            <strong id="display-period">AM</strong>
+          </div>
+
+          <div class="time-fields">
+
+            <div class="time-field">
+              <span class="field-label" id="hour-label">HOUR</span>
+              <button type="button" class="field-trigger" id="hour-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="hour-label hour-trigger-text">
+                <span id="hour-trigger-text">09</span>
+                <span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="field-menu" id="hour-menu" role="listbox" aria-label="Hour" hidden></div>
+            </div>
+
+            <span class="time-separator" aria-hidden="true">:</span>
+
+            <div class="time-field">
+              <span class="field-label" id="minute-label">MINUTE</span>
+              <button type="button" class="field-trigger" id="minute-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="minute-label minute-trigger-text">
+                <span id="minute-trigger-text">00</span>
+                <span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="field-menu" id="minute-menu" role="listbox" aria-label="Minute" hidden></div>
+            </div>
+
+          </div>
+
+          <div class="stepper">
+            <button type="button" class="round-button" id="minute-minus" aria-label="One minute earlier">−</button>
+            <span>Fine tune · 1 minute</span>
+            <button type="button" class="round-button" id="minute-plus" aria-label="One minute later">+</button>
+          </div>
+
+          <p class="picker-caption">JUMP TO</p>
+          <div class="chip-row presets">
+            <button type="button" class="pill-button" id="preset-sunrise">Sunrise</button>
+            <button type="button" class="pill-button" id="preset-noon">Solar noon</button>
+            <button type="button" class="pill-button" id="preset-sunset">Sunset</button>
+          </div>
+
+          <div class="picker-bottom">
+            <span id="timezone-label">EAST AFRICA TIME · UTC+3</span>
+            <span id="time-24h">24H · 09:00</span>
+          </div>
+
+          <button type="button" class="select-button" id="done-time">Done <span aria-hidden="true">✓</span></button>
+
+          </div>
+
+          <input type="time" id="study-time" class="visually-hidden" tabindex="-1" aria-hidden="true">
+        </div>
+
+      </div>
+
+
+      <!-- LOCATION -->
+      <div class="location-row">
+        <span class="location-label" id="location-label">STUDY LOCATION</span>
+
+        <div class="location-picker">
+          <button
+            type="button"
+            class="location-trigger"
+            id="location-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-labelledby="location-label location-trigger-text"
+          >
+            <span id="location-trigger-text">Kampala, Uganda</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+
+          <div class="location-menu" id="location-menu" hidden>
+            <div class="location-search">
+              <input
+                type="search"
+                id="location-search"
+                placeholder="Search city, region or country"
+                autocomplete="off"
+                aria-label="Search locations"
+              >
+            </div>
+            <div class="location-countries" id="location-countries" role="group" aria-label="Filter by country"></div>
+            <div class="location-list" id="location-list" role="listbox"></div>
+          </div>
+
+          <!-- Filled by app.js; the glass menu above reads from it -->
+          <select id="location" class="visually-hidden" tabindex="-1" aria-hidden="true"></select>
+        </div>
+      </div>
+
+      <button id="calculate-sun" class="calculate-button" type="button">
+        Calculate Sun Position <span>→</span>
+      </button>
+
+
+      <!-- RESULTS -->
+      <div class="results-heading">
+        <span>ANALYSIS RESULTS</span>
+        <span>MODULE OUTPUT</span>
+      </div>
+
+      <div class="solar-results" id="solar-results">
+        <div class="result-card">
+          <span>Sun elevation</span>
+          <strong id="elevation">--°</strong>
+        </div>
+        <div class="result-card">
+          <span>Sun direction</span>
+          <strong id="azimuth">--°</strong>
+        </div>
+        <div class="result-card">
+          <span>Solar condition</span>
+          <strong id="condition">Awaiting input</strong>
+        </div>
+        <div class="result-card">
+          <span>Peak elevation today</span>
+          <strong id="peak-elevation">--°</strong>
+        </div>
+        <div class="result-card">
+          <span>Sunrise</span>
+          <strong id="sunrise">--:--</strong>
+        </div>
+        <div class="result-card">
+          <span>Solar noon</span>
+          <strong id="solar-noon">--:--</strong>
+        </div>
+        <div class="result-card">
+          <span>Sunset</span>
+          <strong id="sunset">--:--</strong>
+        </div>
+        <div class="result-card">
+          <span>Day length</span>
+          <strong id="day-length">-- h -- min</strong>
+        </div>
+      </div>
+
+
+      <!-- VISUALS -->
+      <div class="visual-grid">
+
+        <!-- SKY DOME COMPASS -->
+        <div class="solar-visual">
+          <div class="compass-heading">
+            <div>
+              <p class="eyebrow">DIRECTIONAL STUDY</p>
+              <h3>Solar direction compass</h3>
+              <p>Sky dome from above: centre is overhead, outer ring is the horizon.</p>
+            </div>
+            <span class="compass-tag">NORTH REFERENCE</span>
+          </div>
+
+          <svg id="sun-compass" viewBox="0 0 320 220" role="img" aria-label="Sky dome showing the sun position">
+            <circle cx="160" cy="105" r="75" fill="none" stroke="#c9b28b"/>
+            <circle cx="160" cy="105" r="50" fill="none" stroke="#d5d9df" stroke-dasharray="4 5"/>
+            <circle cx="160" cy="105" r="25" fill="none" stroke="#d5d9df" stroke-dasharray="4 5"/>
+            <line x1="160" y1="30" x2="160" y2="180" stroke="#d5d9df"/>
+            <line x1="85" y1="105" x2="235" y2="105" stroke="#d5d9df"/>
+            <text class="ring-label" x="164" y="59">30°</text>
+            <text class="ring-label" x="164" y="84">60°</text>
+            <text x="160" y="20" text-anchor="middle">N</text>
+            <text x="160" y="201" text-anchor="middle">S</text>
+            <text x="68" y="109" text-anchor="middle">W</text>
+            <text x="252" y="109" text-anchor="middle">E</text>
+            <line id="sun-ray" x1="160" y1="105" x2="160" y2="105" stroke="#c69b72" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle id="sunrise-marker" cx="160" cy="105" r="4" fill="#fff" stroke="#c69b72" stroke-width="2" style="display:none"/>
+            <circle id="sunset-marker" cx="160" cy="105" r="4" fill="#fff" stroke="#174c36" stroke-width="2" style="display:none"/>
+            <circle id="sun-marker" cx="160" cy="105" r="8" fill="#c69b72" stroke="#fff" stroke-width="2"/>
+          </svg>
+
+          <p id="compass-reading">Awaiting calculation</p>
+          <p class="legend">Gold ring: sunrise · Green ring: sunset</p>
+        </div>
+
+        <!-- SUN PATH CHART -->
+        <div class="solar-visual path-visual">
+          <div class="compass-heading">
+            <div>
+              <p class="eyebrow">DAILY MOVEMENT</p>
+              <h3>Sun path for the day</h3>
+              <p>Elevation from 04:00 to 20:00 local time.</p>
+            </div>
+            <span class="compass-tag">ELEVATION</span>
+          </div>
+
+          <svg id="sun-path" viewBox="0 0 640 260" role="img" aria-label="Chart of sun elevation through the day"></svg>
+
+          <p class="legend">Hollow dots: sunrise and sunset · Large dot: selected time</p>
+        </div>
+
+      </div>
+
+      <p id="solar-message" class="solar-message" aria-live="polite">
+        Select your study conditions and calculate the sun position.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- CLIMATE STUDY -->
+  <section class="climate-section" id="climate">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">CLIMATE INTELLIGENCE · MODULE 02</p>
+        <h2>Climate Study</h2>
+        <p>Understand the long-term climate of your site and what it means for design.</p>
+      </div>
+      <span class="section-number">CLIMA / 002</span>
+    </div>
+
+    <div class="solar-panel climate-panel">
+
+      <div class="climate-site">
+        <div>
+          <p class="small-label">STUDY SITE</p>
+          <h3 id="climate-site-name">Kampala, Uganda</h3>
+          <p id="climate-site-detail">0.35° N · 32.58° E</p>
+        </div>
+        <a class="light-link" href="#location-trigger">Change location ↑</a>
+      </div>
+
+      <button id="load-climate" class="calculate-button" type="button">
+        <span id="load-climate-label">Load climate data</span> <span>→</span>
+      </button>
+
+      <p id="climate-status" class="solar-message" aria-live="polite">
+        Press the button to load long-term climate averages for this site.
+      </p>
+
+      <div id="climate-output" hidden>
+
+        <div class="results-heading">
+          <span>CLIMATE SNAPSHOT</span>
+          <span>LONG-TERM AVERAGES</span>
+        </div>
+
+        <div class="solar-results">
+          <div class="result-card"><span>Average temperature</span><strong id="c-mean-temp">--</strong></div>
+          <div class="result-card"><span>Warmest month</span><strong id="c-warmest">--</strong></div>
+          <div class="result-card"><span>Coolest month</span><strong id="c-coolest">--</strong></div>
+          <div class="result-card"><span>Yearly rainfall</span><strong id="c-rain">--</strong></div>
+          <div class="result-card"><span>Wettest month</span><strong id="c-wettest">--</strong></div>
+          <div class="result-card"><span>Driest month</span><strong id="c-driest">--</strong></div>
+          <div class="result-card"><span>Average humidity</span><strong id="c-humidity">--</strong></div>
+          <div class="result-card"><span>Average wind (10 m)</span><strong id="c-wind">--</strong></div>
+        </div>
+
+        <div class="climate-type">
+          <p class="small-label">DESIGN CLIMATE · SIMPLE SCREENING</p>
+          <h3 id="climate-type">--</h3>
+          <p id="climate-type-note"></p>
+          <ul id="climate-tips"></ul>
+        </div>
+
+        <div class="visual-grid">
+
+          <div class="solar-visual">
+            <div class="compass-heading">
+              <div>
+                <p class="eyebrow">TEMPERATURE</p>
+                <h3>Temperature through the year</h3>
+                <p>Monthly average, with the daily high and low.</p>
+              </div>
+              <span class="compass-tag">°C</span>
+            </div>
+            <svg id="climate-temp-chart" viewBox="0 0 640 270" role="img" aria-label="Chart of monthly temperatures"></svg>
+            <div class="chart-key">
+              <span class="key-max">Daily high</span>
+              <span class="key-mean">Average</span>
+              <span class="key-min">Daily low</span>
+            </div>
+          </div>
+
+          <div class="solar-visual">
+            <div class="compass-heading">
+              <div>
+                <p class="eyebrow">RAINFALL</p>
+                <h3>Rainfall through the year</h3>
+                <p>Estimated total for each month.</p>
+              </div>
+              <span class="compass-tag">MM</span>
+            </div>
+            <svg id="climate-rain-chart" viewBox="0 0 640 270" role="img" aria-label="Chart of monthly rainfall"></svg>
+          </div>
+
+        </div>
+
+        <p class="legend climate-credit">
+          Climate data: NASA POWER (CC BY 4.0). Long-term monthly averages on a
+          regional grid, so they can differ from a local weather station.
+          Use for early design decisions, not final engineering.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ORIENTATION AND SHADING -->
+  <section class="orient-section" id="orientation">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ARCHITECTURAL DESIGN · MODULE 03</p>
+        <h2>Orientation &amp; Shading</h2>
+        <p>Decide which way to face the building and how to shade its openings.</p>
+      </div>
+      <span class="section-number">CLIMA / 003</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="climate-site">
+        <div>
+          <p class="small-label">STUDY SITE</p>
+          <h3 id="orient-site-name">Kampala, Uganda</h3>
+          <p id="orient-site-detail">0.35° N · 32.58° E</p>
+        </div>
+        <a class="light-link" href="#location-trigger">Change location ↑</a>
+      </div>
+
+      <div class="orient-advice">
+        <p class="small-label">RECOMMENDED ORIENTATION</p>
+        <h3 id="orient-headline">--</h3>
+        <ul id="orient-points"></ul>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">1 · SUN ON EACH WALL</p>
+        <h3>How much sun each wall receives</h3>
+        <p>Direct sun over a whole year, shown relative to the most exposed wall.</p>
+        <div id="facade-bars"></div>
+        <div class="facade-key">
+          <span class="key-am">Morning sun</span>
+          <span class="key-pm">Afternoon sun</span>
+        </div>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">2 · OVERHANG CALCULATOR</p>
+        <h3>Shade a window</h3>
+        <p>Choose the wall the window is on, and the window height.</p>
+
+        <p class="choice-label">WALL FACES</p>
+        <div class="choice-row" id="facade-buttons"></div>
+
+        <p class="choice-label">WINDOW HEIGHT</p>
+        <div class="choice-row" id="height-buttons"></div>
+
+        <p class="choice-label" id="shade-facade-label">--</p>
+        <div id="shade-table"></div>
+        <p id="shade-summary"></p>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">3 · SEASONS</p>
+        <h3>The sun's height through the year</h3>
+        <p>Four key dates compared, from sunrise to sunset.</p>
+        <svg id="season-chart" viewBox="0 0 640 270" role="img" aria-label="Sun height through the day on four key dates"></svg>
+        <div class="chart-key" id="season-key">
+          <span style="color:#5b9a80">Mar 20</span>
+          <span style="color:#c4693f">Jun 21</span>
+          <span style="color:#c6ad83">Sep 22 (dashed)</span>
+          <span style="color:#5b7f95">Dec 21</span>
+        </div>
+        <div class="solar-results" id="season-cards" style="margin-top:14px"></div>
+      </div>
+
+      <p class="legend climate-credit">
+        Calculated from the sun's position for direct sunlight only, on clear days.
+        Cloud, nearby buildings and trees are not included.
+        Preliminary design guidance, not an engineering analysis.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- VENTILATION -->
+  <section class="vent-section" id="ventilation">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ARCHITECTURAL DESIGN · MODULE 04</p>
+        <h2>Natural Ventilation</h2>
+        <p>Plan how air moves through a room, and how big the openings should be.</p>
+      </div>
+      <span class="section-number">CLIMA / 004</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="climate-site">
+        <div>
+          <p class="small-label">STUDY SITE</p>
+          <h3 id="vent-site-name">Kampala, Uganda</h3>
+          <p id="vent-site-detail">0.35° N · 32.58° E</p>
+        </div>
+        <a class="light-link" href="#location-trigger">Change location ↑</a>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">1 · YOUR ROOM</p>
+        <h3>Describe the room</h3>
+
+        <p class="choice-label">DEPTH · DISTANCE FROM INLET TO OUTLET WALL</p>
+        <div class="choice-row" id="vent-depth"></div>
+
+        <p class="choice-label">WIDTH</p>
+        <div class="choice-row" id="vent-width"></div>
+
+        <p class="choice-label">CEILING HEIGHT</p>
+        <div class="choice-row" id="vent-ceiling"></div>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">2 · YOUR SITE</p>
+        <h3>Wind and climate</h3>
+        <p>Choose the direction the prevailing wind comes from. Check it on the actual site, since buildings, trees and hills change it.</p>
+
+        <p class="choice-label">WIND COMES FROM</p>
+        <div class="choice-row" id="vent-wind"></div>
+
+        <p class="choice-label">DESIGN CLIMATE · FILLS IN FROM CLIMATE STUDY WHEN LOADED</p>
+        <div class="choice-row" id="vent-climate"></div>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">3 · AIRFLOW</p>
+        <h3>How the air moves</h3>
+
+        <div class="choice-row" id="vent-mode"></div>
+
+        <svg id="vent-diagram" viewBox="0 0 360 300" role="img" aria-label="Diagram of air moving through the room"></svg>
+        <div class="diagram-key">
+          <span class="k-in">Inlet</span>
+          <span class="k-out">Outlet</span>
+        </div>
+
+        <p id="vent-verdict" class="vent-verdict"></p>
+        <p id="vent-wind-note"></p>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">4 · OPENING SIZES</p>
+        <h3>How big should the openings be?</h3>
+        <p>Free openable area, as a rule of thumb for this climate. Outlets should be as large as the inlets or a little larger.</p>
+
+        <div class="solar-results" style="margin-top:14px">
+          <div class="result-card"><span>Floor area</span><strong id="v-area">--</strong></div>
+          <div class="result-card"><span>Total openable area</span><strong id="v-open">--</strong></div>
+          <div class="result-card"><span>Inlet (windward)</span><strong id="v-inlet">--</strong></div>
+          <div class="result-card"><span>Outlet (leeward)</span><strong id="v-outlet">--</strong></div>
+          <div class="result-card"><span>Cross-vent reach</span><strong id="v-cross-reach">--</strong></div>
+          <div class="result-card"><span>Single-sided reach</span><strong id="v-single-reach">--</strong></div>
+        </div>
+      </div>
+
+      <div class="climate-type">
+        <p class="small-label">STRATEGY FOR THIS CLIMATE</p>
+        <h3 id="vent-climate-title">--</h3>
+        <p id="vent-climate-note"></p>
+        <ul id="vent-tips"></ul>
+      </div>
+
+      <p class="legend climate-credit">
+        Rules of thumb for early design: cross-ventilation reaches about five times
+        the ceiling height, single-sided about twice. They do not replace
+        airflow simulation or local building regulations.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- DAYLIGHT -->
+  <section class="day-section" id="daylight">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ARCHITECTURAL DESIGN · MODULE 05</p>
+        <h2>Daylight Analysis</h2>
+        <p>Check how well a room is lit by daylight, and what to change if it is not.</p>
+      </div>
+      <span class="section-number">CLIMA / 005</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="climate-site">
+        <div>
+          <p class="small-label">STUDY SITE</p>
+          <h3 id="day-site-name">Kampala, Uganda</h3>
+          <p id="day-site-detail">0.35° N · 32.58° E</p>
+        </div>
+        <a class="light-link" href="#location-trigger">Change location ↑</a>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">1 · THE ROOM</p>
+        <h3>Describe the room</h3>
+
+        <p class="choice-label">DEPTH · FROM THE WINDOW WALL TO THE BACK</p>
+        <div class="choice-row" id="day-depth"></div>
+
+        <p class="choice-label">WIDTH · ALONG THE WINDOW WALL</p>
+        <div class="choice-row" id="day-width"></div>
+
+        <p class="choice-label">CEILING HEIGHT</p>
+        <div class="choice-row" id="day-ceiling"></div>
+
+        <p class="choice-label">INSIDE SURFACES</p>
+        <div class="choice-row" id="day-surface"></div>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">2 · THE WINDOW</p>
+        <h3>Describe the window</h3>
+
+        <p class="choice-label">WALL FACES</p>
+        <div class="choice-row" id="day-face"></div>
+
+        <p class="choice-label">WINDOW TOP · HEIGHT ABOVE THE FLOOR</p>
+        <div class="choice-row" id="day-head"></div>
+
+        <p class="choice-label">WINDOW BOTTOM · SILL HEIGHT</p>
+        <div class="choice-row" id="day-sill"></div>
+
+        <p class="choice-label">GLASS AREA · SHARE OF THE WINDOW WALL</p>
+        <div class="choice-row" id="day-ratio"></div>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">3 · OUTSIDE</p>
+        <h3>What is in front of the window</h3>
+
+        <p class="choice-label">VIEW OF THE SKY</p>
+        <div class="choice-row" id="day-outside"></div>
+
+        <p class="choice-label">OVERHANG OR VERANDAH ABOVE THE WINDOW</p>
+        <div class="choice-row" id="day-overhang"></div>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">4 · RESULT</p>
+        <h3>How well lit is the room?</h3>
+
+        <svg id="day-diagram" viewBox="0 0 400 240" role="img" aria-label="Section through the room showing how far daylight reaches"></svg>
+
+        <p id="day-verdict" class="vent-verdict"></p>
+
+        <div class="solar-results" style="margin-top:14px">
+          <div class="result-card"><span>Average daylight factor</span><strong id="d-df">--</strong></div>
+          <div class="result-card"><span>Rating</span><strong id="d-rating">--</strong></div>
+          <div class="result-card"><span>Strong daylight reaches</span><strong id="d-daylit">--</strong></div>
+          <div class="result-card"><span>Window size</span><strong id="d-window">--</strong></div>
+          <div class="result-card"><span>Glass area</span><strong id="d-glazing">--</strong></div>
+          <div class="result-card"><span>Glass vs floor</span><strong id="d-floor">--</strong></div>
+        </div>
+      </div>
+
+      <div class="climate-type">
+        <p class="small-label">WHAT TO DO NEXT</p>
+        <h3>Suggestions for this room</h3>
+        <ul id="day-tips"></ul>
+      </div>
+
+      <p class="legend climate-credit">
+        Uses the BRE average daylight factor and room depth test for a room
+        lit from one wall, on an overcast sky. Real results depend on glass type,
+        furniture and surroundings. Early design guidance, not a daylight simulation.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- MATERIALS -->
+  <section class="mat-section" id="materials">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">SUSTAINABLE MATERIALS · MODULE 06</p>
+        <h2>Materials Library</h2>
+        <p>Compare common wall materials for heat, weight and suitability to your climate.</p>
+      </div>
+      <span class="section-number">CLIMA / 006</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="orient-block">
+        <p class="small-label">1 · YOUR CLIMATE</p>
+        <h3>Which climate are you building in?</h3>
+        <p>This fills in from the Climate Study when it is loaded. You can also choose it yourself.</p>
+
+        <p class="choice-label">DESIGN CLIMATE</p>
+        <div class="choice-row" id="mat-climate"></div>
+
+        <p class="choice-label">SHOW</p>
+        <div class="choice-row" id="mat-group"></div>
+
+        <p id="mat-climate-note"></p>
+      </div>
+
+      <div id="mat-list"></div>
+
+      <div class="climate-type mat-roof">
+        <p class="small-label">A NOTE ON ROOFS</p>
+        <h3>The roof is the hottest part of the building</h3>
+        <ul>
+          <li>In the tropics the roof receives the most sun of any surface. A bare metal sheet roof heats the room below quickly.</li>
+          <li>Leave a ventilated air space between the roof and a ceiling, and add insulation on the ceiling.</li>
+          <li>Use wide eaves so walls and openings stay shaded and dry.</li>
+        </ul>
+      </div>
+
+      <p class="legend climate-credit">
+        U-values are for one layer of the material at a typical wall thickness, with standard
+        inside and outside surface resistances. Real walls also have plaster, mortar, cavities
+        and finishes. Mass is solid material, so hollow units weigh less. Figures are typical
+        published values for early design. Test local materials before you build.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- CLIMATE DESIGN LIBRARY -->
+  <section class="lib-section" id="library">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">DESIGN KNOWLEDGE · MODULE 09</p>
+        <h2>Climate Design Library</h2>
+        <p>What to do and what to avoid, for each East African climate.</p>
+      </div>
+      <span class="section-number">CLIMA / 009</span>
+    </div>
+
+    <div class="solar-panel">
+      <div class="orient-block">
+        <p class="small-label">YOUR CLIMATE</p>
+        <h3>Which climate are you designing for?</h3>
+        <p>This fills in from the Climate Study when it is loaded. You can also choose it yourself.</p>
+        <p class="choice-label">DESIGN CLIMATE</p>
+        <div class="choice-row" id="lib-climate"></div>
+        <p id="lib-summary"></p>
+        <p id="lib-places"></p>
+      </div>
+
+      <div id="lib-list"></div>
+
+      <p class="legend climate-credit">
+        These are general design principles for early design in East African climates.
+        Always check them against your site, your brief and local building rules.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- COMPARISON -->
+  <section class="cmp-section" id="compare">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">DESIGN · MODULE 08</p>
+        <h2>Project Comparison</h2>
+        <p>Save two design ideas and compare them on the same criteria.</p>
+      </div>
+      <span class="section-number">CLIMA / 008</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="orient-block">
+        <p class="small-label">1 · SAVE A CONCEPT</p>
+        <h3>Save the design you have set up</h3>
+        <p>Set the tools above (room, window, wall faces, airflow), pick a wall material here, and save. Then change the tools and save a second concept.</p>
+
+        <p class="choice-label">CONCEPT NAME (OPTIONAL)</p>
+        <input id="cmp-name" class="cmp-name-field" type="text" maxlength="40" placeholder="For example: Courtyard house" autocomplete="off">
+
+        <p class="choice-label">WALL MATERIAL FOR THIS CONCEPT</p>
+        <div class="choice-row" id="cmp-material"></div>
+
+        <div class="cmp-save-row">
+          <button id="cmp-save-a" class="calculate-button" type="button"><span>Save as Concept A</span></button>
+          <button id="cmp-save-b" class="calculate-button" type="button"><span>Save as Concept B</span></button>
+        </div>
+
+        <p id="cmp-status" class="solar-message" aria-live="polite">
+          Concepts are kept on this device only.
+        </p>
+      </div>
+
+      <div class="orient-block">
+        <p class="small-label">2 · YOUR CONCEPTS</p>
+        <h3>Saved concepts</h3>
+        <div id="cmp-concepts"></div>
+      </div>
+
+      <div id="cmp-result" class="orient-block" hidden>
+        <p class="small-label">3 · COMPARISON</p>
+        <h3><span id="cmp-head-a">A</span> and <span id="cmp-head-b">B</span></h3>
+
+        <p id="cmp-verdict" class="vent-verdict cmp-verdict-box"></p>
+        <p id="cmp-score" class="cmp-score"></p>
+
+        <details class="mat-card cmp-details">
+          <summary>
+            <div class="mat-head">
+              <strong class="mat-name">See every criterion</strong>
+              <span class="mat-fit good" id="cmp-count">0</span>
+            </div>
+            <div class="mat-meta">Tap to open the side-by-side list</div>
+          </summary>
+          <div class="mat-body">
+            <div id="cmp-rows"></div>
+          </div>
+        </details>
+      </div>
+
+      <p class="legend climate-credit">
+        A tick marks the better result on a criterion the tools can measure.
+        Some choices, such as site, wall direction and material cost, are not
+        scored. Compare with your own judgement as well.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- REPORT -->
+  <section class="report-section" id="report">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">REPORTS · MODULE 07</p>
+        <h2>Project Report</h2>
+        <p>Combine your results from every tool into one report you can save or print as a PDF.</p>
+      </div>
+      <span class="section-number">CLIMA / 007</span>
+    </div>
+
+    <div class="solar-panel">
+
+      <div class="orient-block no-print">
+        <p class="small-label">1 · ABOUT THE PROJECT</p>
+        <h3>Name your project</h3>
+        <p>The report uses the location and the choices you made in each tool above.</p>
+
+        <div class="report-form">
+          <div>
+            <label for="report-name">PROJECT NAME</label>
+            <input id="report-name" type="text" maxlength="80" placeholder="For example: Starter home, Kampala" autocomplete="off">
+          </div>
+          <div>
+            <label for="report-author">PREPARED BY</label>
+            <input id="report-author" type="text" maxlength="60" placeholder="Your name" autocomplete="off">
+          </div>
+          <div>
+            <label for="report-notes">NOTES (OPTIONAL)</label>
+            <textarea id="report-notes" maxlength="800" placeholder="Anything about the site or the design decisions"></textarea>
+          </div>
+        </div>
+
+        <p class="choice-label">INCLUDE IN THE REPORT</p>
+        <div class="choice-row" id="report-parts"></div>
+
+        <div class="report-buttons">
+          <button id="report-build" class="calculate-button" type="button">
+            <span>Create report</span> <span>→</span>
+          </button>
+        </div>
+
+        <p id="report-status" class="solar-message" aria-live="polite">
+          Set up the tools above first, then press Create report.
+        </p>
+
+        <div id="report-actions" class="report-buttons" hidden>
+          <button id="report-print" class="choice-button" type="button">Print or save as PDF</button>
+          <button id="report-save" class="choice-button" type="button">Save on this device</button>
+          <button id="report-toggle" class="choice-button" type="button">Open all cards</button>
+          <button id="report-copy" class="choice-button" type="button">Copy as text</button>
+        </div>
+      </div>
+
+      <div id="report-saved-block" class="orient-block no-print" hidden>
+        <p class="small-label">SAVED REPORTS</p>
+        <h3>Saved on this device</h3>
+        <div id="report-saved"></div>
+      </div>
+
+      <article id="report-sheet" class="report-sheet" aria-live="polite"></article>
+
+    </div>
+  </section>
+
+
+  <!-- INSIGHTS -->
+  <section class="insights-section" id="insights">
+    <p class="eyebrow">OUR PERSPECTIVE</p>
+    <h2>Better design begins with understanding place.</h2>
+    <p>
+      From the highlands of Uganda to the cities of Rwanda
+      and Burundi, architecture should respond to the
+      environments and communities it serves.
+    </p>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">WHAT WE OFFER</p>
+        <h2>Services</h2>
+        <p>Six ways CLIMA ARCH helps you design for climate. Press a card to read more.</p>
+      </div>
+    </div>
+    <div id="services-list"></div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="projects-section" id="projects">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">OUR WORK</p>
+        <h2>Projects</h2>
+        <p>Projects made with the CLIMA ARCH tools.</p>
+      </div>
+    </div>
+    <div id="projects-list"></div>
+  </section>
+
+
+  <!-- CASE STUDY -->
+  <section class="case-section" id="case-study">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">DESIGN IN PRACTICE</p>
+        <h2>Case Study</h2>
+        <p>One small project taken from site and climate to design decisions, step by step.</p>
+      </div>
+    </div>
+    <div id="case-body"></div>
+  </section>
+
+
+  <!-- DEVELOPMENT JOURNAL -->
+  <section class="journal-section" id="journal">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">BEHIND THE PROJECT</p>
+        <h2>Development Journal</h2>
+        <p>How CLIMA ARCH was built: what was made, what went wrong and what was decided.</p>
+      </div>
+    </div>
+    <div id="journal-stats"></div>
+    <div id="journal-list"></div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact-us">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Contact</h2>
+        <p>Write a message and send it by email or WhatsApp.</p>
+      </div>
+    </div>
+    <div id="contact-form"></div>
+  </section>
+
+
+</main>
+
+
+<footer id="contact">
+  <a href="#" class="footer-brand">
+    <span class="footer-symbol">⌂</span>
+    CLIMA <strong>ARCH</strong>
+  </a>
+  <span class="footer-motto">Build Smart. Live Green.</span>
+  <span id="footer-contact"></span>
+  <span class="footer-copy">© 2026 CLIMA ARCH. All rights reserved.</span>
+  <span class="footer-version">Version 1.0.0</span>
+</footer>
+
+<script src="locations.js"></script>
+<script src="app.js"></script>
+<script src="picker.js"></script>
+<script src="climate.js"></script>
+<script src="orientation.js"></script>
+<script src="ventilation.js"></script>
+<script src="daylight.js"></script>
+<script src="materials-data.js"></script>
+<script src="materials.js"></script>
+<script src="library-data.js"></script>
+<script src="library.js"></script>
+<script src="compare.js"></script>
+<script src="report.js"></script>
+<script src="case-study-data.js"></script>
+<script src="case-study.js"></script>
+<script src="site-data.js"></script>
+<script src="site.js"></script>
+<script src="journal-data.js"></script>
+<script src="journal.js"></script>
+<script>
+/* =====================================
+   CLIMA ARCH
+   Tool cards that open and close
+   Version 2.0
+   Each tool card at the top has an
+   "Explore tool" button. It opens the tool
+   inside the card, and the button changes
+   to "Close tool". The tool sections are
+   moved into their cards when the page loads.
+===================================== */
+
+(function () {
+
+  const cards = {};
+
+  function setOpen(id, open) {
+    const c = cards[id];
+    if (!c) { return; }
+    c.card.classList.toggle("tool-open", open);
+    c.panel.hidden = !open;
+    c.link.textContent = open ? "Close tool ×" : "Explore tool ↗";
+    c.link.setAttribute("aria-expanded", String(open));
+    if (open) {
+      // charts measure their width, so ask them to redraw
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+    }
+  }
+
+  function isOpen(id) {
+    return !!cards[id] && cards[id].card.classList.contains("tool-open");
+  }
+
+  function scrollToCard(id) {
+    setTimeout(() => {
+      cards[id].card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  }
+
+  document.querySelectorAll(".tool-card").forEach(card => {
+    const link = card.querySelector(":scope > a[href^='#']");
+    if (!link) { return; }
+
+    const id = link.getAttribute("href").slice(1);
+    const section = document.getElementById(id);
+    if (!section) { return; }
+
+    const panel = document.createElement("div");
+    panel.className = "tool-panel";
+    panel.hidden = true;
+    section.classList.add("in-card");
+    panel.appendChild(section);
+    card.appendChild(panel);
+
+    link.setAttribute("role", "button");
+    link.setAttribute("aria-expanded", "false");
+
+    cards[id] = { card: card, panel: panel, link: link };
+
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const open = !isOpen(id);
+      setOpen(id, open);
+      if (open) { scrollToCard(id); }
+    });
+  });
+
+  // Links elsewhere on the page (menu, tips) open the tool's card
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.closest(".tool-card") === (cards[a.getAttribute("href").slice(1)] || {}).card) { return; }
+    const id = a.getAttribute("href").slice(1);
+    if (cards[id]) {
+      e.preventDefault();
+      setOpen(id, true);
+      scrollToCard(id);
+    }
+  });
+
+  if (location.hash && cards[location.hash.slice(1)]) {
+    setOpen(location.hash.slice(1), true);
+    scrollToCard(location.hash.slice(1));
+  }
+
+  // Make sure the report is visible when printing
+  window.addEventListener("beforeprint", () => setOpen("report", true));
+
+  window.ClimaSections = {
+    open(id) { setOpen(id, true); scrollToCard(id); },
+    closeAll() { Object.keys(cards).forEach(id => setOpen(id, false)); },
+    openAll() { Object.keys(cards).forEach(id => setOpen(id, true)); }
+  };
+
+})();
+
+</script>
+
+</body>
+</html>

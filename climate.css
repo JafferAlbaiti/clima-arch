@@ -1,0 +1,174 @@
+/* =====================================
+   CLIMA ARCH
+   Climate Study Module styles
+   Version 1.0
+===================================== */
+
+.climate-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #ffffff;
+}
+
+.climate-panel {
+  background: #f6f7f5;
+}
+
+.climate-site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.climate-site h3 {
+  font-size: 22px;
+  margin: 5px 0 2px;
+}
+
+.climate-site p:not(.small-label) {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.light-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--green);
+  border-radius: 25px;
+  color: var(--green);
+  font-size: 11px;
+}
+
+.light-link:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+.calculate-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Design climate card */
+
+.climate-type {
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.climate-type h3 {
+  font-size: 22px;
+  margin: 6px 0 4px;
+}
+
+.climate-type > p:not(.small-label) {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.climate-type ul {
+  margin: 14px 0 0 18px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.climate-type li + li {
+  margin-top: 4px;
+}
+
+.climate-credit {
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* Charts */
+
+#climate-temp-chart,
+#climate-rain-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 14px 0 4px;
+}
+
+.climate-section .chart-grid {
+  stroke: #e3e6e2;
+  stroke-width: 1;
+}
+
+.climate-section .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.climate-section .bar-label {
+  fill: var(--text);
+  font-size: 10px;
+}
+
+.climate-section .temp-band {
+  fill: rgba(198, 173, 131, 0.22);
+}
+
+.climate-section .line-max,
+.climate-section .line-min,
+.climate-section .line-mean {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.climate-section .line-max {
+  stroke: #c4693f;
+}
+
+.climate-section .line-min {
+  stroke: #5b7f95;
+}
+
+.climate-section .line-mean {
+  stroke: var(--green);
+}
+
+.climate-section .temp-dot {
+  fill: #fff;
+  stroke: var(--green);
+  stroke-width: 2;
+}
+
+.climate-section .rain-bar {
+  fill: #5b9a80;
+}
+
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.chart-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.chart-key .key-max { color: #c4693f; }
+.chart-key .key-mean { color: var(--green); }
+.chart-key .key-min { color: #5b7f95; }

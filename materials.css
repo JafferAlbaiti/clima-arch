@@ -1,0 +1,127 @@
+/* =====================================
+   CLIMA ARCH
+   Materials Library styles
+   Version 1.0
+===================================== */
+
+.mat-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #ffffff;
+}
+
+.mat-section .solar-panel {
+  background: #f6f7f5;
+}
+
+#mat-climate-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 13px;
+}
+
+#mat-list {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.mat-card {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.mat-card summary {
+  display: block;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mat-card summary::-webkit-details-marker { display: none; }
+
+.mat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mat-name {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.mat-fit {
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mat-fit.good { background: var(--green-soft); color: var(--green); }
+.mat-fit.fair { background: #f4efe3; color: #8a6d2f; }
+.mat-fit.poor { background: #f8ece6; color: #a4482a; }
+
+.mat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mat-bar {
+  height: 6px;
+  margin-top: 10px;
+  background: #ecefeb;
+}
+
+.mat-bar span {
+  display: block;
+  height: 100%;
+  background: #c4693f;
+}
+
+.mat-body {
+  padding: 4px 16px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.mat-facts { margin-top: 14px; }
+
+.mat-subtitle {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.mat-body ul {
+  margin: 6px 0 0 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.mat-uses,
+.mat-carbon,
+.mat-range,
+.mat-source {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.mat-source a {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.mat-roof {
+  margin-top: 18px;
+}

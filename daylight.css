@@ -1,0 +1,34 @@
+/* =====================================
+   CLIMA ARCH
+   Daylight Analysis styles
+   Version 1.0
+===================================== */
+
+.day-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #f6f7f5;
+}
+
+.day-section .solar-panel {
+  background: #fff;
+}
+
+#day-diagram {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 14px auto 4px;
+  background: #fafaf9;
+  border: 1px solid var(--line);
+}
+
+.dark-zone {
+  fill: rgba(40, 46, 43, 0.28);
+}
+
+.limit-line {
+  stroke: #414743;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}

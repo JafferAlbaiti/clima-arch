@@ -1,0 +1,214 @@
+/* =====================================
+   CLIMA ARCH
+   Orientation and Shading Module styles
+   Version 1.0
+===================================== */
+
+.orient-section {
+  padding: clamp(40px, 6vw, 70px) clamp(14px, 5vw, 7%);
+  background: #f6f7f5;
+}
+
+.orient-section .solar-panel {
+  background: #fff;
+}
+
+.orient-block {
+  margin-top: 22px;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--line);
+  background: #fafaf9;
+}
+
+.orient-block h3 {
+  font-size: 20px;
+  margin: 6px 0 4px;
+}
+
+.orient-block > p:not(.small-label) {
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* Wall exposure bars */
+
+#facade-bars {
+  margin-top: 16px;
+}
+
+.facade-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.facade-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.facade-track {
+  height: 20px;
+  background: #ecefeb;
+  overflow: hidden;
+}
+
+.facade-fill {
+  display: flex;
+  height: 100%;
+  min-width: 4px;
+  transition: width 0.4s ease;
+}
+
+.fill-morning { background: #c6ad83; height: 100%; }
+.fill-afternoon { background: #c4693f; height: 100%; }
+
+.facade-value {
+  min-width: 56px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.facade-row.is-lowest .facade-value { color: var(--green); font-weight: 700; }
+.facade-row.is-highest .facade-value { color: #c4693f; font-weight: 700; }
+
+.facade-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.facade-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.facade-key .key-am::before { background: #c6ad83; }
+.facade-key .key-pm::before { background: #c4693f; }
+
+/* Advice card */
+
+.orient-advice {
+  margin-top: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.orient-advice h3 {
+  font-size: 22px;
+  margin: 6px 0 4px;
+}
+
+.orient-advice ul {
+  margin: 14px 0 0 18px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.orient-advice li + li {
+  margin-top: 6px;
+}
+
+/* Choice buttons (rectangles) */
+
+.choice-label {
+  margin: 16px 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.choice-button {
+  min-width: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.choice-button[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* Shading table */
+
+#shade-table {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.shade-row {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.shade-date { font-weight: 700; color: var(--ink); }
+.shade-sun { color: var(--muted); font-size: 12px; }
+.shade-need { color: var(--green); text-align: right; font-size: 13px; }
+.shade-need.warn { color: #c4693f; }
+
+#shade-summary {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Seasonal chart */
+
+#season-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 14px 0 4px;
+}
+
+.orient-section .chart-grid { stroke: #e3e6e2; stroke-width: 1; }
+.orient-section .axis-label { fill: var(--muted); font-size: 11px; }
+
+.season-card em {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.season-card strong { font-size: 14px; }
